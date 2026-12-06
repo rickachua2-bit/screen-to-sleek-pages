@@ -4,7 +4,7 @@ export const COMPANY = {
   name: "SLIK REMIT LTD",
   rc: "RC8999975",
   email: "info@slikcash.com",
-  nigeria: { address: "H Salem plaza, Abuja, Nigeria", phone: "+234 812 617 3408", tel: "+2348126173408" },
+  nigeria: { address: "Suite 8, H-Salem Plaza, Opposite Tipper Garage, Kubwa, Abuja, Nigeria", phone: "+234 812 617 3408", tel: "+2348126173408" },
   usa: { address: "15442 VENTURA BLVD., STE 201-935, SHERMAN OAKS CA 91403, US", phone: "+1 (415) 842-9508", tel: "+14158429508" },
   ndpc: "NDPC/DCP/15681",
 } as const;

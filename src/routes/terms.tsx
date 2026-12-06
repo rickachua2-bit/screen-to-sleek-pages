@@ -25,7 +25,7 @@ const SECTIONS: LegalSection[] = [
     title: "Who we are",
     body: (
       <>
-        <p>These Terms of Service are between you and <strong>SLIK REMIT LTD</strong> ("we", "us"), company registration <strong>RC8999975</strong>, with a Nigeria address at H Salem plaza, Abuja, Nigeria. <strong>Slikcash is a product of Slik Remit.</strong> Our United States contact address is 15442 VENTURA BLVD., STE 201-935, SHERMAN OAKS CA 91403, US. Contact us at <a href="mailto:info@slikcash.com">info@slikcash.com</a>, <a href="tel:+2348126173408">+234 812 617 3408</a> or <a href="tel:+14158429508">+1 (415) 842-9508</a>.</p>
+        <p>These Terms of Service are between you and <strong>SLIK REMIT LTD</strong> ("we", "us"), company registration <strong>RC8999975</strong>, with a Nigeria office at Suite 8, H-Salem Plaza, Opposite Tipper Garage, Kubwa, Abuja, Nigeria. <strong>Slikcash is a product of Slik Remit.</strong> Our United States contact address is 15442 VENTURA BLVD., STE 201-935, SHERMAN OAKS CA 91403, US. Contact us at <a href="mailto:info@slikcash.com">info@slikcash.com</a>, <a href="tel:+2348126173408">+234 812 617 3408</a> or <a href="tel:+14158429508">+1 (415) 842-9508</a>.</p>
         <p><strong>Slikcash is not a bank.</strong> Banking services, deposit accounts, card issuing and interbank settlement are provided by licensed partner banks and regulated financial institutions in each market we serve. By creating an account or using any Slikcash service, you accept these terms and any service-specific terms shown in the product.</p>
       </>
     ),
