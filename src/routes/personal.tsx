@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, CardSim, Coins, Plane, ReceiptText, Send, Wallet } from "lucide-react";
-import { APP_SIGNIN, MarketingShell } from "@/components/marketing/shell";
+import { Apple, ArrowRight, CardSim, Coins, Plane, ReceiptText, Send, Smartphone, Wallet } from "lucide-react";
+import { ANDROID_APP_URL, APP_SIGNIN, IOS_APP_URL, MarketingShell } from "@/components/marketing/shell";
 import { BillsVisual, Converter, CtaBand, FeatureCard, FlightVisual, SectionHead, ShowcaseRow, StepsRow, VirtualCard } from "@/components/marketing/widgets";
 import personalImg from "@/assets/marketing/mkt-personal.png";
 import remittanceImg from "@/assets/marketing/mkt-remittance.png";
@@ -35,6 +35,8 @@ function PersonalPage() {
             </p>
             <div className="mkt-hero-actions">
               <a href={APP_SIGNIN} className="mkt-btn-primary">Start with Slikcash Personal <ArrowRight className="h-4 w-4" /></a>
+              <a href={IOS_APP_URL} target="_blank" rel="noopener noreferrer" aria-label="Download Slikcash for iPhone from the App Store" className="mkt-btn-ghost"><Apple className="h-4 w-4" /> App Store</a>
+              <a href={ANDROID_APP_URL} target="_blank" rel="noopener noreferrer" aria-label="Download Slikcash for Android from Google Play" className="mkt-btn-ghost"><Smartphone className="h-4 w-4" /> Google Play</a>
               <a href="/pricing" className="mkt-btn-ghost">See pricing</a>
             </div>
           </div>

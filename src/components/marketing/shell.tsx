@@ -10,6 +10,8 @@ export const DOCS_URL = "https://docs.slikpay.online";
 export const API_BASE = "https://api.slikpay.online/v1";
 /** Where the actual app (sign-in / console / wallet) lives. */
 export const APP_SIGNIN = "https://business.slikcash.com/auth";
+export const IOS_APP_URL = "https://apps.apple.com/us/app/slikcash-remitance-banking/id6745021699";
+export const ANDROID_APP_URL = "https://play.google.com/store/apps/details?id=com.slikcash.app";
 
 const NAV = [
   { to: "/personal", label: "Personal" },
@@ -30,6 +32,8 @@ const FOOTER_COLS: { title: string; links: { label: string; to?: string; href?: 
       { label: "Virtual Cards", to: "/personal" },
       { label: "SoftPOS & SmartTag", to: "/business" },
       { label: "Pricing & FX", to: "/pricing" },
+      { label: "Download on the App Store", href: IOS_APP_URL },
+      { label: "Get it on Google Play", href: ANDROID_APP_URL },
     ],
   },
   {
