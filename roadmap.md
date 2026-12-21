@@ -8,6 +8,7 @@
 - [x] Mobile: floating rounded bottom tab bar with raised center action button; merchant tabs Home/Payments/Ledger/More (More opens drawer); auth page verified responsive at 390px; 2 tests, build OK
 
 ## Open
+- [x] App download page: styled banner, illustrated highlights, setup steps, safety section, FAQ and store buttons; desktop/tablet/mobile checks and device redirects passed, 6 device-routing tests passed, build OK.
 - [x] Nigeria office address updated to Suite 8, H-Salem Plaza, Opposite Tipper Garage, Kubwa, Abuja across the shared company module, footer, contact, about and legal pages; 8 public pages checked, no page errors, build OK.
 - [x] Removed requested certificate text and added shared WhatsApp contact using the Nigerian number; checked 12 pages on desktop/mobile, mobile navigation clearance and build OK.
 - [x] Added supplied company identity, Nigeria/USA contacts and NDPC registration with certificate access across company, contact and legal pages; desktop/mobile checked, certificate returned PDF successfully, build OK.

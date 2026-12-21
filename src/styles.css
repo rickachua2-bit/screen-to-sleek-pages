@@ -1390,6 +1390,42 @@ html, body {
 @media (min-width: 1024px) { .mkt-nav { display: flex; } .mkt-header-actions { display: flex; } .mkt-burger { display: none; } }
 @media (min-width: 1280px) { .mkt-header-fx { display: inline-flex; } }
 
+/* ---------- dedicated mobile app download page ---------- */
+.mkt-download-hero { padding: clamp(2rem, 5vw, 4rem) 0 0; }
+.mkt-download-banner { position: relative; display: grid; align-items: center; gap: 1rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--mkt-cobalt) 16%, transparent); border-radius: 2.5rem; padding: clamp(1.5rem, 4vw, 3.5rem); background: linear-gradient(120deg, color-mix(in srgb, var(--mkt-magenta) 9%, var(--mkt-panel)), color-mix(in srgb, var(--mkt-cobalt) 9%, var(--mkt-panel))); }
+.mkt-download-copy { position: relative; z-index: 1; min-width: 0; }
+.mkt-download-copy h1 { margin: 1.2rem 0; font-size: clamp(2.6rem, 5.8vw, 4.8rem); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; color: var(--mkt-ink); }
+.mkt-download-copy > p { max-width: 31rem; font-size: 1rem; line-height: 1.75; color: var(--mkt-muted); }
+.mkt-download-checks { display: flex; flex-wrap: wrap; gap: .7rem 1rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
+.mkt-download-checks li { display: flex; align-items: center; gap: .4rem; font-size: .74rem; font-weight: 600; color: var(--mkt-muted); }
+.mkt-download-checks svg { color: var(--mkt-cyan); flex-shrink: 0; }
+.mkt-download-visual { position: relative; min-width: 0; isolation: isolate; }
+.mkt-download-visual > img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--mkt-cobalt) 17%, transparent)); }
+.mkt-download-orbit { position: absolute; inset: 12%; z-index: -1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--mkt-cobalt) 15%, transparent); box-shadow: 0 0 0 24px color-mix(in srgb, var(--mkt-panel) 30%, transparent), 0 0 0 50px color-mix(in srgb, var(--mkt-panel) 18%, transparent); }
+.mkt-download-float { position: absolute; bottom: 8%; left: 3%; display: flex; align-items: center; gap: .75rem; padding: .85rem 1.1rem; border: 1px solid var(--mkt-line); border-radius: 1rem; background: color-mix(in srgb, var(--mkt-panel) 92%, transparent); backdrop-filter: blur(12px); box-shadow: 0 16px 36px -16px color-mix(in srgb, var(--mkt-cobalt) 30%, transparent); color: var(--mkt-cobalt); }
+.mkt-download-float span { font-size: .7rem; color: var(--mkt-muted); }
+.mkt-download-float strong { display: block; margin-top: .15rem; font-size: .85rem; color: var(--mkt-ink); }
+.mkt-download-platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; padding: 1.7rem 0 .4rem; }
+.mkt-download-platforms span { display: flex; align-items: center; gap: .55rem; font-size: .78rem; font-weight: 600; color: var(--mkt-muted); }
+.mkt-download-platforms svg { color: var(--mkt-cobalt); }
+.mkt-download-features { display: grid; gap: 1rem; }
+.mkt-download-feature { padding: 1.4rem; }
+.mkt-download-feature > img { width: 100%; height: 12rem; object-fit: contain; margin-bottom: 1rem; filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--mkt-cobalt) 12%, transparent)); }
+.mkt-download-feature h3 { font-size: 1.15rem; font-weight: 750; margin-bottom: .5rem; color: var(--mkt-ink); letter-spacing: -.025em; }
+.mkt-download-feature p { color: var(--mkt-muted); font-size: .88rem; line-height: 1.7; }
+.mkt-download-care { display: grid; align-items: center; gap: 1rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 2rem; background: color-mix(in srgb, var(--mkt-cobalt) 6%, var(--mkt-panel)); border: 1px solid var(--mkt-line); }
+.mkt-download-care h2, .mkt-download-final h2 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 800; color: var(--mkt-ink); margin: 1rem 0; }
+.mkt-download-care p { color: var(--mkt-muted); line-height: 1.75; margin-bottom: 1.3rem; max-width: 34rem; }
+.mkt-download-care > img { width: 100%; max-width: 22rem; height: auto; margin: auto; }
+.mkt-download-faq { display: grid; gap: 2rem; align-items: start; }
+.mkt-download-final { text-align: center; border-radius: 2rem; padding: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(135deg, color-mix(in srgb, var(--mkt-magenta) 10%, var(--mkt-panel)), color-mix(in srgb, var(--mkt-cobalt) 10%, var(--mkt-panel))); border: 1px solid var(--mkt-line); }
+.mkt-download-final p { color: var(--mkt-muted); line-height: 1.7; }
+.mkt-download-final .mkt-app-store-actions { justify-content: center; }
+.mkt-download-business { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; margin-top: 1.5rem; font-size: .8rem; color: var(--mkt-muted); }
+.mkt-download-business a { display: inline-flex; align-items: center; gap: .25rem; font-weight: 700; color: var(--mkt-cobalt); }
+@media (min-width: 768px) { .mkt-download-banner { grid-template-columns: 1.15fr 1fr; } .mkt-download-features { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mkt-download-care { grid-template-columns: 1.2fr .8fr; } .mkt-download-faq { grid-template-columns: .85fr 1.15fr; } }
+@media (max-width: 767px) { .mkt-download-banner { border-radius: 1.6rem; } .mkt-download-visual { max-width: 24rem; margin: auto; } .mkt-download-copy .mkt-app-store-actions, .mkt-download-final .mkt-app-store-actions { display: grid; } .mkt-download-copy .mkt-app-store, .mkt-download-final .mkt-app-store { justify-content: center; } .mkt-download-copy .mkt-kicker { font-size: .57rem; letter-spacing: .06em; } }
+
 /* ---------- buttons: gradient, inner light, shine sweep ---------- */
 .mkt-app-download { display: grid; align-items: center; gap: 1rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--mkt-cobalt) 18%, transparent); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(120deg, #eafbe9, #eff6ff 75%, #e1edff); }
 .mkt-app-download-copy { min-width: 0; }
