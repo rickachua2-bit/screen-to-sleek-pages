@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight, Braces, Building2, CardSim, Fingerprint, Globe2, Landmark,
+  Apple, ArrowRight, Braces, Building2, CardSim, Fingerprint, Globe2, Landmark,
   Nfc, ReceiptText, ShieldCheck, Smartphone, UserRound, Users, Zap,
 } from "lucide-react";
 import { useState, type CSSProperties } from "react";
-import { APP_SIGNIN, DOCS_URL, MarketingShell } from "@/components/marketing/shell";
+import { ANDROID_APP_URL, APP_SIGNIN, DOCS_URL, IOS_APP_URL, MarketingShell } from "@/components/marketing/shell";
 import {
   AccountVisual, ApiProductGrid, BillsVisual, CheckoutWidget, CodeTabs, Converter, CountUp,
   CtaBand, Faq, FeatureCard, FlightVisual, MediaBanner, ProductSuite, RateTicker, SectionHead,
@@ -19,6 +19,7 @@ import billsImg from "@/assets/marketing/mkt-bills.png";
 import flightsImg from "@/assets/marketing/mkt-flights.png";
 import softposImg from "@/assets/marketing/mkt-softpos.png";
 import securityImg from "@/assets/marketing/mkt-security.png";
+import personalImg from "@/assets/marketing/mkt-personal.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -346,6 +347,30 @@ function Landing() {
             <div className="mkt-card mkt-quote mkt-reveal" style={{ "--mkt-d": "160ms" } as CSSProperties}>
               <p>"The virtual USD cards ended our subscription-declines nightmare. AWS, ads, tooling — everything just goes through now."</p>
               <footer><span className="mkt-avatar">KM</span><span><strong>Kudi Markets</strong>E-commerce group</span></footer>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mkt-section" aria-labelledby="app-download-title">
+        <div className="mkt-container">
+          <div className="mkt-app-download mkt-reveal">
+            <div className="mkt-app-download-copy">
+              <span className="mkt-kicker"><Smartphone className="h-4 w-4" /> Slikcash on the go</span>
+              <h2 id="app-download-title">Your money. Your world.<br /><span className="mkt-grad-text">One app away.</span></h2>
+              <p>Take Slikcash with you. Download the official app to sign up, sign in and access your personal wallet on iPhone or Android.</p>
+              <div className="mkt-app-store-actions">
+                <a href={IOS_APP_URL} target="_blank" rel="noopener noreferrer" className="mkt-btn-ghost mkt-app-store" aria-label="Download Slikcash for iPhone from the App Store">
+                  <Apple className="h-7 w-7" /><span><small>Download on the</small><strong>App Store</strong></span>
+                </a>
+                <a href={ANDROID_APP_URL} target="_blank" rel="noopener noreferrer" className="mkt-btn-ghost mkt-app-store" aria-label="Download Slikcash for Android from Google Play">
+                  <Smartphone className="h-7 w-7" /><span><small>Get it on</small><strong>Google Play</strong></span>
+                </a>
+              </div>
+              <span className="mkt-app-download-note">Available on iOS & Android · Personal accounts are mobile-only</span>
+            </div>
+            <div className="mkt-app-download-art">
+              <img src={personalImg} alt="Slikcash personal wallet and mobile banking illustration" width={1024} height={1024} loading="lazy" />
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Briefcase, Home, Instagram, Linkedin, Mail, MapPin, Menu, ReceiptText, Rocket, Twitter, Wallet, X } from "lucide-react";
+import { ArrowRight, Briefcase, Home, Instagram, Linkedin, Mail, MapPin, Menu, ReceiptText, Rocket, Smartphone, Twitter, Wallet, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { FlameMark } from "@/components/slikpay/Logo";
 import { useLiveFxRates } from "@/hooks/use-live-fx-rates";
@@ -224,6 +224,7 @@ export function MarketingShell({ active, children }: { active: string; children:
               ))}
             </nav>
             <FxBadge />
+            <Link to="/download" className="mkt-btn-ghost mkt-btn-sm mkt-header-download"><Smartphone className="h-4 w-4" /> Download App</Link>
             <div className="mkt-header-actions">
               <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-ghost mkt-btn-sm">Sign In</a>
               <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-primary mkt-btn-sm">Get Started <ArrowRight className="h-4 w-4" /></a>
@@ -252,6 +253,7 @@ export function MarketingShell({ active, children }: { active: string; children:
                 ))}
               </nav>
               <div className="mkt-drawer-actions">
+                <Link to="/download" className="mkt-btn-ghost" onClick={() => setOpen(false)}><Smartphone className="h-4 w-4" /> Download App</Link>
                 <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-ghost" onClick={() => setOpen(false)}>Sign In</a>
                 <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-primary" onClick={() => setOpen(false)}>Get Started <ArrowRight className="h-4 w-4" /></a>
               </div>

@@ -1382,12 +1382,29 @@ html, body {
 .mkt-live-dot { display: inline-block; height: .45rem; width: .45rem; flex-shrink: 0; border-radius: 999px; background: var(--mkt-green); box-shadow: 0 0 8px var(--mkt-green); animation: mkt-pulse 1.6s ease-in-out infinite; }
 @keyframes mkt-pulse { 50% { opacity: .3; } }
 .mkt-header-actions { display: none; align-items: center; gap: .5rem; }
+.mkt-header-download { margin-left: auto; flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 1023px) { .mkt-header-download { padding: .6rem .8rem; font-size: .72rem; } .mkt-header-download + .mkt-header-actions + .mkt-burger { margin-left: 0; flex-shrink: 0; } }
+@media (min-width: 1024px) and (max-width: 1439px) { .mkt-nav-link { padding-inline: .55rem; font-size: .78rem; } .mkt-header-actions .mkt-btn-sm { padding-inline: .8rem; } .mkt-header-inner .mkt-header-fx { display: none; } }
 .mkt-burger { margin-left: auto; display: grid; place-items: center; height: 2.5rem; width: 2.5rem; border-radius: 999px; border: 1px solid var(--mkt-line); background: #fff; color: var(--mkt-ink); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .mkt-burger:hover { border-color: color-mix(in srgb, var(--mkt-magenta) 45%, transparent); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--mkt-magenta) 45%, transparent); }
 @media (min-width: 1024px) { .mkt-nav { display: flex; } .mkt-header-actions { display: flex; } .mkt-burger { display: none; } }
 @media (min-width: 1280px) { .mkt-header-fx { display: inline-flex; } }
 
 /* ---------- buttons: gradient, inner light, shine sweep ---------- */
+.mkt-app-download { display: grid; align-items: center; gap: 1rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--mkt-cobalt) 18%, transparent); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(120deg, #eafbe9, #eff6ff 75%, #e1edff); }
+.mkt-app-download-copy { min-width: 0; }
+.mkt-app-download h2 { margin: .85rem 0 1rem; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.12; color: var(--mkt-ink); }
+.mkt-app-download p { max-width: 32rem; color: var(--mkt-muted); line-height: 1.7; }
+.mkt-app-store-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0 1rem; }
+.mkt-app-store { gap: .75rem; text-align: left; border-radius: 1rem; padding: .8rem 1.2rem; }
+.mkt-app-store span { display: grid; gap: .1rem; }
+.mkt-app-store small { font-size: .65rem; font-weight: 500; }
+.mkt-app-store strong { font-size: 1.1rem; line-height: 1.2; }
+.mkt-app-download-note { display: block; font-size: .75rem; color: var(--mkt-muted); line-height: 1.6; }
+.mkt-app-download-art { min-width: 0; }
+.mkt-app-download-art img { display: block; width: 100%; height: auto; max-width: 25rem; margin: auto; filter: drop-shadow(0 20px 25px rgb(0 100 245 / .12)); }
+@media (min-width: 768px) { .mkt-app-download { grid-template-columns: 1.2fr 1fr; } }
+
 .mkt-btn-primary, .mkt-btn-ghost, .mkt-btn-grad { position: relative; overflow: hidden; isolation: isolate; }
 .mkt-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: 999px;
