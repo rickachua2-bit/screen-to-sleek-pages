@@ -16,6 +16,7 @@ import { Route as BusinessRouteImport } from './routes/business'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DevelopersRouteImport } from './routes/developers'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as LicensingRouteImport } from './routes/licensing'
 import { Route as PersonalRouteImport } from './routes/personal'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -61,6 +62,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DevelopersRoute = DevelopersRouteImport.update({
   id: '/developers',
   path: '/developers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LicensingRoute = LicensingRouteImport.update({
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/developers': typeof DevelopersRoute
+  '/download': typeof DownloadRoute
   '/licensing': typeof LicensingRoute
   '/personal': typeof PersonalRoute
   '/pricing': typeof PricingRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/developers': typeof DevelopersRoute
+  '/download': typeof DownloadRoute
   '/licensing': typeof LicensingRoute
   '/personal': typeof PersonalRoute
   '/pricing': typeof PricingRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/developers': typeof DevelopersRoute
+  '/download': typeof DownloadRoute
   '/licensing': typeof LicensingRoute
   '/personal': typeof PersonalRoute
   '/pricing': typeof PricingRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/developers'
+    | '/download'
     | '/licensing'
     | '/personal'
     | '/pricing'
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/developers'
+    | '/download'
     | '/licensing'
     | '/personal'
     | '/pricing'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/developers'
+    | '/download'
     | '/licensing'
     | '/personal'
     | '/pricing'
@@ -254,6 +266,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   DevelopersRoute: typeof DevelopersRoute
+  DownloadRoute: typeof DownloadRoute
   LicensingRoute: typeof LicensingRoute
   PersonalRoute: typeof PersonalRoute
   PricingRoute: typeof PricingRoute
@@ -316,6 +329,13 @@ declare module '@tanstack/react-router' {
       path: '/developers'
       fullPath: '/developers'
       preLoaderRoute: typeof DevelopersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/licensing': {
@@ -406,6 +426,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   DevelopersRoute: DevelopersRoute,
+  DownloadRoute: DownloadRoute,
   LicensingRoute: LicensingRoute,
   PersonalRoute: PersonalRoute,
   PricingRoute: PricingRoute,

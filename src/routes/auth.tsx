@@ -9,9 +9,9 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in — Slikpay" },
-      { name: "description", content: "Sign in or open a Slikpay Business or Personal account in minutes." },
+      { name: "description", content: "Sign in or open a Slikpay Business account. Personal accounts use the Slikcash mobile app." },
       { property: "og:title", content: "Sign in — Slikpay" },
-      { property: "og:description", content: "Access your Slikpay Business console or Personal wallet." },
+      { property: "og:description", content: "Access your Slikpay Business console. Download the app for personal banking." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -33,7 +33,7 @@ function AuthPage() {
   const finish = (p: Pending) => {
     toast.success(`Welcome, ${p.user.name.split(" ")[0]}`);
     if (p.role === "merchant") navigate({ to: "/dashboard", search: { module: "overview" } });
-    else navigate({ to: "/wallet", search: { module: "home" } });
+    else navigate({ to: "/download", replace: true });
   };
 
   return (
@@ -68,7 +68,7 @@ function AuthPage() {
               Money that moves<br />at the speed of <span className="bg-gradient-to-r from-cyan via-cobalt to-magenta bg-clip-text text-transparent">trust.</span>
             </h1>
             <p className="mt-4 max-w-md text-base font-semibold leading-relaxed text-body">
-              One sign-in for your business console and personal wallet — collections, transfers, cards, FX and developer APIs across Africa.
+              Your business console for collections, transfers, cards, FX and developer APIs across Africa. Personal banking is available only in the Slikcash mobile app.
             </p>
           </div>
           <ul className="space-y-5">

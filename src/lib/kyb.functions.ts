@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { MERCHANT_STEPS, namesMatch } from "./go-live";
 
@@ -13,12 +13,12 @@ type Row = { step: string; status: string; summary: string | null };
 const parse = (s: string | null): Detail => { try { const v = JSON.parse(s ?? ""); return v && typeof v === "object" ? v : { text: s ?? "" }; } catch { return { text: s ?? "" }; } };
 const mask = (bvn: string) => `•••••••${bvn.slice(-4)}`;
 
-async function merchant() {
+const merchant = createServerOnlyFn(async () => {
   const { bankingUser } = await import("./paddle.server");
   const ctx = await bankingUser();
   if (ctx.role !== "merchant") throw new Error("KYB is for business accounts.");
   return ctx;
-}
+});
 type Ctx = Awaited<ReturnType<typeof merchant>>;
 
 async function save(ctx: Ctx, step: string, verified: boolean, detail: Detail) {

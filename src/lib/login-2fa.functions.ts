@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 
@@ -7,7 +7,7 @@ export const loginCodeSchema = z.object({ challengeId: z.string().uuid(), code: 
 // Sign-in 2FA for accounts without an authenticator app: a 6-digit code emailed to the
 // address on the account. The caller must already hold a valid password session (AAL1);
 // the bearer token is re-validated here before any code is sent or accepted.
-async function loginUser() {
+const loginUser = createServerOnlyFn(async () => {
   const authorization = getRequestHeader("authorization");
   if (!authorization?.startsWith("Bearer ")) throw new Error("Sign in first.");
   const { accountAdmin } = await import("./merchant-verification.server");
@@ -15,7 +15,7 @@ async function loginUser() {
   const user = await db.auth.getUser(authorization.slice(7));
   if (user.error || !user.data.user) throw new Error("Your session has expired. Sign in again.");
   return { db, user: user.data.user };
-}
+});
 
 export const startLoginEmailCode = createServerFn({ method: "POST" }).handler(async () => {
   const { db, user } = await loginUser();

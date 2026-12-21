@@ -10,8 +10,8 @@ export const DOCS_URL = "https://docs.slikpay.online";
 export const API_BASE = "https://api.slikpay.online/v1";
 /** Where the actual app (sign-in / console / wallet) lives. */
 export const APP_SIGNIN = "https://business.slikcash.com/auth";
-export const IOS_APP_URL = "https://apps.apple.com/us/app/slikcash-remitance-banking/id6745021699";
-export const ANDROID_APP_URL = "https://play.google.com/store/apps/details?id=com.slikcash.app";
+import { IOS_APP_URL, ANDROID_APP_URL } from "@/lib/app-download";
+export { IOS_APP_URL, ANDROID_APP_URL } from "@/lib/app-download";
 
 const NAV = [
   { to: "/personal", label: "Personal" },
@@ -144,7 +144,7 @@ function MarketingMobileNav({ active }: { active: string }) {
           <span>{label}</span>
         </Link>
       ))}
-      <a href={APP_SIGNIN} className="mkt-tab-cta" aria-label="Get Started — open the app">
+      <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-tab-cta" aria-label="Get Started — open the app">
         <Rocket className="h-5 w-5" strokeWidth={2.4} />
       </a>
       {MOBILE_TABS.slice(2).map(({ to, label, icon: Icon }) => (
@@ -225,8 +225,8 @@ export function MarketingShell({ active, children }: { active: string; children:
             </nav>
             <FxBadge />
             <div className="mkt-header-actions">
-              <a href={APP_SIGNIN} className="mkt-btn-ghost mkt-btn-sm">Sign In</a>
-              <a href={APP_SIGNIN} className="mkt-btn-primary mkt-btn-sm">Get Started <ArrowRight className="h-4 w-4" /></a>
+              <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-ghost mkt-btn-sm">Sign In</a>
+              <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-primary mkt-btn-sm">Get Started <ArrowRight className="h-4 w-4" /></a>
             </div>
             <button type="button" className="mkt-burger" onClick={() => setOpen(true)} aria-label="Open menu">
               <Menu className="h-5 w-5" />
@@ -252,8 +252,8 @@ export function MarketingShell({ active, children }: { active: string; children:
                 ))}
               </nav>
               <div className="mkt-drawer-actions">
-                <a href={APP_SIGNIN} className="mkt-btn-ghost" onClick={() => setOpen(false)}>Sign In</a>
-                <a href={APP_SIGNIN} className="mkt-btn-primary" onClick={() => setOpen(false)}>Get Started <ArrowRight className="h-4 w-4" /></a>
+                <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-ghost" onClick={() => setOpen(false)}>Sign In</a>
+                <a href={active === "/personal" ? "/download" : APP_SIGNIN} className="mkt-btn-primary" onClick={() => setOpen(false)}>Get Started <ArrowRight className="h-4 w-4" /></a>
               </div>
               <p className="mkt-drawer-fx"><FxBadge suffix=" · indicative" /></p>
             </div>

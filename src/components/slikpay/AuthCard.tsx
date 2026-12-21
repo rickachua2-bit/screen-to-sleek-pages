@@ -1,3 +1,5 @@
+import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
+import { PERSONAL_WEB_DISABLED } from "@/lib/app-download";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   AtSign, Bitcoin, Briefcase, Building, Building2, Check, ChevronDown, Copy, Eye, EyeOff, Fingerprint, Fuel, Info, Landmark, Laptop, Loader2, Lock, Mail, Plus, Search, ShieldCheck, Ship, ShoppingCart, Smartphone, Stethoscope, Store, Tractor, Truck, User as UserIcon, UtensilsCrossed, X, type LucideIcon,
@@ -251,6 +253,7 @@ function SecurityPill() {
 
 function SignIn({ onDone }: { onDone: (p: Pending, remember: boolean) => void }) {
   const { signInWithPassword, resetPassword } = useAuth();
+  const navigate = useNavigate();
   const startEmail = useServerFn(startLoginEmailCode);
   const verifyEmail = useServerFn(verifyLoginEmailCode);
   const [step, setStep] = useState<1 | 2>(1);
@@ -314,6 +317,7 @@ function SignIn({ onDone }: { onDone: (p: Pending, remember: boolean) => void })
     } catch (e) {
       await supabase.auth.signOut().catch(() => undefined);
       const m = e instanceof Error ? e.message : "";
+      if (m === PERSONAL_WEB_DISABLED) { await navigate({ to: "/download", replace: true }); return; }
       fail({ pw: /confirm/i.test(m) ? "Confirm your email first — check your inbox." : m && !/sign you in/i.test(m) ? m : "We couldn't sign you in. Check your details." });
     } finally {
       setBusy(false);
@@ -426,7 +430,7 @@ function SignIn({ onDone }: { onDone: (p: Pending, remember: boolean) => void })
     <form onSubmit={submit} noValidate className="animate-in fade-in space-y-4" key={shake}>
       <div>
         <h2 className="text-xl font-black text-foreground">Welcome Back</h2>
-        <p className="text-sm font-medium text-body">Sign in and we'll take you straight to your account.</p>
+        <p className="text-sm font-medium text-body">Sign in to your business account. Personal banking is available in the mobile app.</p>
       </div>
       <Field label="Email, Phone or @SlikTag" id="login-id" icon={AtSign} error={err["id"]} shake>
         <input id="login-id" autoComplete="username" className={inputCls()} value={id} onChange={(e) => setId(e.target.value)} placeholder="you@company.com, 0803… or @tag" />
@@ -778,105 +782,6 @@ function BusinessSignUp({ onDone, onBack }: { onDone: (p: Pending, remember: boo
 
 /* ---------- personal sign-up ---------- */
 
-function PersonalSignUp({ onDone, onBack }: { onDone: (p: Pending, remember: boolean) => void; onBack: () => void }) {
-  const { signUp } = useAuth();
-  const [step, setStep] = useState(1);
-  const [f, setF] = useState({ country: "NG", name: "", email: "", phone: "", pw: "", tag: "", bvn: "" });
-  const [pin, setPin] = useState("");
-  const [err, setErr] = useState<Record<string, string | undefined>>({});
-  const [shake, setShake] = useState(0);
-  const [busy, setBusy] = useState(false);
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
-  const fail = (e: Record<string, string | undefined>) => { setErr(e); setShake((s) => s + 1); };
-  const tagOk = /^[a-z0-9_]{3,}$/.test(f.tag);
-
-  function next1(e: React.FormEvent) {
-    e.preventDefault();
-    const er = {
-      name: f.name.trim().length >= 2 ? undefined : "Enter your full name",
-      email: isEmail(f.email) ? undefined : "Enter a valid email address",
-      phone: f.phone.replace(/\D/g, "").length >= 10 ? undefined : "Enter a valid phone number",
-      pw: f.pw.length >= 8 ? undefined : "Password must be at least 8 characters",
-    };
-    if (Object.values(er).some(Boolean)) return fail(er);
-    setErr({});
-    setStep(2);
-  }
-
-  async function create(e: React.FormEvent) {
-    e.preventDefault();
-    const er = {
-      tag: tagOk ? undefined : "Handle must be 3+ letters, numbers or underscores",
-      bvn: f.bvn.replace(/\D/g, "").length === 11 ? undefined : "Enter your 11-digit BVN or NIN",
-      pin: isPin(pin) ? undefined : "PIN must be exactly 4 digits",
-    };
-    if (Object.values(er).some(Boolean)) return fail(er);
-    setErr({});
-    setBusy(true);
-    try {
-      const r = await signUp(f.email, f.pw, "personal", { full_name: f.name, phone: f.phone, sliktag: f.tag });
-      onDone(r, true);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Sign-up failed");
-    } finally { setBusy(false); }
-  }
-
-  if (step === 1) {
-    return (
-      <form onSubmit={next1} noValidate className="animate-in fade-in slide-in-from-right-4 space-y-4" key={`p1-${shake}`}>
-        <StepBar n={1} labels={["Personal Basics", "Wallet Identity & Security"]} />
-        <h2 className="text-xl font-black text-foreground">Personal Basics</h2>
-        <Field label="Country of Residence" id="p-country">
-          <CountrySelect id="p-country" value={f.country} onChange={(v) => setF((p) => ({ ...p, country: v }))} />
-        </Field>
-        <Field label="Full Name" id="p-name" icon={UserIcon} error={err["name"]} shake>
-          <input id="p-name" className={inputCls()} value={f.name} onChange={set("name")} placeholder="e.g. Adaora Nwosu" />
-        </Field>
-        <Field label="Email" id="p-email" icon={Mail} error={err["email"]} shake>
-          <input id="p-email" type="email" autoComplete="email" className={inputCls()} value={f.email} onChange={set("email")} placeholder="you@example.com" />
-        </Field>
-        <Field label="Phone Number" id="p-phone" icon={Smartphone} error={err["phone"]} shake>
-          <div className="flex gap-2">
-            <span className="flex h-12 shrink-0 items-center gap-2 rounded-xl border-2 border-cobalt/40 bg-cobalt/10 px-3 text-sm font-black text-foreground"><span className="text-lg leading-none">{dialOf(f.country).flag}</span><span className="font-mono">{dialOf(f.country).dial}</span></span>
-            <input id="p-phone" type="tel" className={`${inputCls(false)} min-w-0 flex-1`} value={f.phone} onChange={set("phone")} placeholder="803 000 0000" />
-          </div>
-        </Field>
-        <Field label="Password" id="p-pw" icon={Lock} error={err["pw"]} shake>
-          <PasswordInput id="p-pw" value={f.pw} onChange={(v) => setF((p) => ({ ...p, pw: v }))} autoComplete="new-password" />
-        </Field>
-        <StrengthMeter pw={f.pw} />
-        <Button variant="brand" type="submit" className="shine h-12 w-full bg-gradient-tri text-base">Continue →</Button>
-        <button type="button" onClick={onBack} className="w-full text-sm font-bold text-body hover:text-foreground">← Change account type</button>
-      </form>
-    );
-  }
-
-  return (
-    <form onSubmit={create} noValidate className="animate-in fade-in slide-in-from-right-4 space-y-4" key={`p2-${shake}`}>
-      <StepBar n={2} labels={["Personal Basics", "Wallet Identity & Security"]} />
-      <h2 className="text-xl font-black text-foreground">Wallet Identity &amp; Security</h2>
-      <Field label="Choose your @SlikTag" id="p-tag" icon={AtSign} error={err["tag"]} shake>
-        <input id="p-tag" className={inputCls()} value={f.tag} onChange={(e) => setF((p) => ({ ...p, tag: e.target.value.replace(/^@/, "").toLowerCase() }))} placeholder="babatunde" />
-        {tagOk && <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-success"><Check className="h-3.5 w-3.5" strokeWidth={3} /> @{f.tag} is Available</p>}
-      </Field>
-      <Field label="BVN / NIN Verification" id="p-bvn" error={err["bvn"]} shake
-        hint="Required by CBN regulation to secure your wallet and lift transaction limits.">
-        <input id="p-bvn" inputMode="numeric" maxLength={11} className={`${inputCls(false)} pl-10 font-mono tracking-widest`} value={f.bvn} onChange={(e) => setF((p) => ({ ...p, bvn: e.target.value.replace(/\D/g, "") }))} placeholder="11-digit BVN or NIN" />
-        <Info className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-      </Field>
-      <Field label="4-Digit Wallet Security PIN" id="p-pin" error={err["pin"]} shake>
-        <div className="flex justify-center pt-1"><PinBoxes value={pin} onChange={setPin} /></div>
-      </Field>
-      <div className="flex gap-3">
-        <Button type="button" variant="outline" className="h-12 flex-1" onClick={() => setStep(1)}>← Back</Button>
-        <Button variant="brand" type="submit" disabled={busy} className="shine h-12 flex-[2] bg-gradient-tri text-base">
-          {busy && <Loader2 className="animate-spin" />} Create My Free Wallet &amp; Get Account Number →
-        </Button>
-      </div>
-    </form>
-  );
-}
-
 /* ---------- success modal ---------- */
 
 const CONFETTI_COLORS = ["var(--cobalt)", "var(--cyan)", "var(--magenta)", "var(--success)"];
@@ -956,6 +861,8 @@ function TypeSelect({ onPick }: { onPick: (r: Role) => void }) {
 /* ---------- card root ---------- */
 
 export function AuthCard({ onDone }: { onDone: (p: Pending, remember: boolean) => void }) {
+  const hydrated = useHydrated();
+  const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("in");
   const [picked, setPicked] = useState<Role | null>(null);
   const [success, setSuccess] = useState<Pending | null>(null);
@@ -968,7 +875,7 @@ export function AuthCard({ onDone }: { onDone: (p: Pending, remember: boolean) =
   };
 
   return (
-    <div ref={cardRef}>
+    <div ref={cardRef} data-testid={hydrated ? "auth-ready" : undefined}>
       {/* segmented primary switcher */}
       <div className="mb-5 grid grid-cols-2 gap-1 rounded-full bg-muted p-1" role="tablist" aria-label="Sign in or create account">
         {([["in", "Sign In"], ["up", "Create Account"]] as const).map(([v, l]) => (
@@ -981,10 +888,11 @@ export function AuthCard({ onDone }: { onDone: (p: Pending, remember: boolean) =
       {mode === "in"
         ? <SignIn key="in" onDone={handleDone} />
         : picked === null
-          ? <TypeSelect onPick={setPicked} />
+          ? <TypeSelect onPick={(role) => { if (role === "personal") void navigate({ to: "/download" }); else setPicked(role); }} />
           : picked === "merchant"
             ? <BusinessSignUp key="up-biz" onDone={handleDone} onBack={() => setPicked(null)} />
-            : <PersonalSignUp key="up-per" onDone={handleDone} onBack={() => setPicked(null)} />}
+            : null}
+      <LinkToDownload />
       <div className="mt-5 flex items-center justify-between border-t-[1.5px] border-border pt-4 text-xs font-semibold">
         <span className="text-muted-foreground">{mode === "in" ? "New to Slikpay? " : "Already have an account? "}
           <button onClick={() => setMode(mode === "in" ? "up" : "in")} className="font-bold text-cobalt hover:underline">{mode === "in" ? "Create free account" : "Sign in"}</button>
@@ -994,4 +902,8 @@ export function AuthCard({ onDone }: { onDone: (p: Pending, remember: boolean) =
       {success && <SuccessModal role={success.role} onEnter={() => onDone(success, true)} />}
     </div>
   );
+}
+
+function LinkToDownload() {
+  return <Link to="/download" className="mt-4 block w-full rounded-xl border border-cobalt/30 bg-cobalt/10 px-3 py-3 text-center text-sm font-bold text-foreground">Personal sign-up / sign-in — Download the app</Link>;
 }

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Apple, ArrowRight, CardSim, Coins, Plane, ReceiptText, Send, Smartphone, Wallet } from "lucide-react";
-import { ANDROID_APP_URL, APP_SIGNIN, IOS_APP_URL, MarketingShell } from "@/components/marketing/shell";
+import { ANDROID_APP_URL, IOS_APP_URL, MarketingShell } from "@/components/marketing/shell";
 import { BillsVisual, Converter, CtaBand, FeatureCard, FlightVisual, SectionHead, ShowcaseRow, StepsRow, VirtualCard } from "@/components/marketing/widgets";
 import personalImg from "@/assets/marketing/mkt-personal.png";
 import remittanceImg from "@/assets/marketing/mkt-remittance.png";
@@ -34,7 +34,7 @@ function PersonalPage() {
               instant utility and airtime payments, and automated savings vaults that grow while you sleep.
             </p>
             <div className="mkt-hero-actions">
-              <a href={APP_SIGNIN} className="mkt-btn-primary">Start with Slikcash Personal <ArrowRight className="h-4 w-4" /></a>
+              <a href="/download" className="mkt-btn-primary">Start with Slikcash Personal <ArrowRight className="h-4 w-4" /></a>
               <a href={IOS_APP_URL} target="_blank" rel="noopener noreferrer" aria-label="Download Slikcash for iPhone from the App Store" className="mkt-btn-ghost"><Apple className="h-4 w-4" /> App Store</a>
               <a href={ANDROID_APP_URL} target="_blank" rel="noopener noreferrer" aria-label="Download Slikcash for Android from Google Play" className="mkt-btn-ghost"><Smartphone className="h-4 w-4" /> Google Play</a>
               <a href="/pricing" className="mkt-btn-ghost">See pricing</a>
@@ -131,7 +131,7 @@ function PersonalPage() {
               "Fares revalidated before payment, never a bait price",
               "Pay in any wallet currency with transparent conversion",
             ]}
-            cta={{ label: "Start with Slikcash Personal", href: APP_SIGNIN }}
+            cta={{ label: "Start with Slikcash Personal", href: "/download" }}
             visual={<FlightVisual />}
             image={{ src: flightsImg, alt: "An airplane taking off over a globe with a boarding pass and phone" }}
           />
