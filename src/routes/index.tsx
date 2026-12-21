@@ -81,7 +81,7 @@ function Landing() {
               contactless tap-to-pay, cross-border remittance and a universal payment gateway — all in one platform.
             </p>
             <div className="mkt-hero-actions">
-              <a href={APP_SIGNIN} className="mkt-btn-primary">Start with Slikcash Personal <ArrowRight className="h-4 w-4" /></a>
+              <Link to="/download" className="mkt-btn-primary">Start with Slikcash Personal <ArrowRight className="h-4 w-4" /></Link>
               <a href={APP_SIGNIN} className="mkt-btn-ghost">Explore Business Console</a>
             </div>
             <ul className="mkt-trust">

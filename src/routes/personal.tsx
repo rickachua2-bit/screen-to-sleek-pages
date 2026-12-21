@@ -153,6 +153,7 @@ function PersonalPage() {
       <CtaBand
         title="Open your Slikcash wallet in minutes."
         sub="Sign up, verify once, and get your NUBAN, @SlikTag and virtual cards immediately."
+        primaryHref="/download"
       />
     </MarketingShell>
   );

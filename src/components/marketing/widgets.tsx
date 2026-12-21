@@ -428,14 +428,14 @@ export function SectionHead({ kicker, title, sub }: { kicker: string; title?: st
   );
 }
 
-export function CtaBand({ title, sub }: { title: string; sub?: string }) {
+export function CtaBand({ title, sub, primaryHref = APP_SIGNIN }: { title: string; sub?: string; primaryHref?: string }) {
   return (
     <section className="mkt-ctaband">
       <div className="mkt-container">
         <h2>{title}</h2>
         {sub ? <p>{sub}</p> : null}
         <div className="mkt-ctaband-actions">
-          <a href={APP_SIGNIN} className="mkt-btn-primary">Open a free account <ArrowRight className="h-4 w-4" /></a>
+          <a href={primaryHref} className="mkt-btn-primary">Open a free account <ArrowRight className="h-4 w-4" /></a>
           <a href="/contact" className="mkt-btn-ghost">Talk to sales</a>
         </div>
       </div>
